@@ -12,7 +12,20 @@
 #### /trackのページ遷移図
 ```mermaid
 stateDiagram-v2
-[*] --> /track
+[*] --> 一覧表示:/track
+
+一覧表示-->詳細表示:/track/:number
+一覧表示-->新規登録:/track/create
+新規登録-->新規登録処理:/post /track
+詳細表示-->編集:/track/edit/:number
+編集-->更新処理:/track/update/:number
+更新処理-->編集
+詳細表示-->削除:/keiyo/delete/:number
+
+```
+
+```mermaid
+stateDiagram-v2
 
 /track --> /track/0:船橋競技場
 /track --> /track/1:鎌ヶ谷競技場
@@ -33,9 +46,23 @@ stateDiagram-v2
 
 #### /spokonのページ遷移図
 ```mermaid
-
 stateDiagram-v2
-[*] --> /spokon
+[*] --> 一覧表示:/spokon
+
+一覧表示-->詳細表示:/spokon/:number
+一覧表示-->新規登録:/spokon/create
+新規登録-->新規登録処理:/post /spokon
+詳細表示-->編集:/spokon/edit/:number
+編集-->更新処理:/spokon/update/:number
+更新処理-->編集
+詳細表示-->削除:/spokon/delete/:number
+
+```
+
+```mermaid
+stateDiagram-v2
+
+
 
 /spokon --> /spokon/0:メジャー
 /spokon --> /spokon/1:弱虫ペダル
@@ -59,7 +86,20 @@ stateDiagram-v2
 #### /xenoのページ遷移図
 ```mermaid
 stateDiagram-v2
-[*] --> /xeno
+[*] --> 一覧表示:/xeno
+
+一覧表示-->詳細表示:/xeno/:number
+一覧表示-->新規登録:/xeno/create
+新規登録-->新規登録処理:/post /xeno
+詳細表示-->編集:/xeno/edit/:number
+編集-->更新処理:/xeno/update/:number
+更新処理-->編集
+詳細表示-->削除:/xeno/delete/:number
+
+```
+
+```mermaid
+stateDiagram-v2
 
 
 /xeno-->/xeno/0:xenoblade
