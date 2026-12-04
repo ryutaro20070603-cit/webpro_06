@@ -9,18 +9,31 @@
 
 3,xenobladeシリーズのまとめ．クリックすると各タイトルの詳細情報が見られる．
 
+### 全体のページ遷移図
+
+```mermaid
+stateDiagram-v2
+三項目表示 --> 陸上競技場
+三項目表示 --> 漫画
+三項目表示 --> ゲーム
+
+
+```
+
+
 #### /trackのページ遷移図
 ```mermaid
 stateDiagram-v2
-[*] --> 一覧表示:/track
 
-一覧表示-->詳細表示:/track/:number
-一覧表示-->新規登録:/track/create
-新規登録-->新規登録処理:/post /track
-詳細表示-->編集:/track/edit/:number
-編集-->更新処理:/track/update/:number
+[*] --> 一覧表示:/me/track
+
+一覧表示-->詳細表示:/me/track/:number
+一覧表示-->新規登録:/me/track/create
+新規登録-->新規登録処理:/me post /track
+詳細表示-->編集:/me/track/edit/:number
+編集-->更新処理:/me/track/update/:number
 更新処理-->編集
-詳細表示-->削除:/keiyo/delete/:number
+詳細表示-->削除:/me/track/delete/:number
 
 ```
 
@@ -49,13 +62,13 @@ stateDiagram-v2
 stateDiagram-v2
 [*] --> 一覧表示:/spokon
 
-一覧表示-->詳細表示:/spokon/:number
-一覧表示-->新規登録:/spokon/create
-新規登録-->新規登録処理:/post /spokon
-詳細表示-->編集:/spokon/edit/:number
-編集-->更新処理:/spokon/update/:number
+一覧表示-->詳細表示:/me/spokon/:number
+一覧表示-->新規登録:/me/spokon/create
+新規登録-->新規登録処理:/me/post /spokon
+詳細表示-->編集:/me/spokon/edit/:number
+編集-->更新処理:/me/spokon/update/:number
 更新処理-->編集
-詳細表示-->削除:/spokon/delete/:number
+詳細表示-->削除:/me/spokon/delete/:number
 
 ```
 
@@ -88,13 +101,13 @@ stateDiagram-v2
 stateDiagram-v2
 [*] --> 一覧表示:/xeno
 
-一覧表示-->詳細表示:/xeno/:number
-一覧表示-->新規登録:/xeno/create
-新規登録-->新規登録処理:/post /xeno
-詳細表示-->編集:/xeno/edit/:number
-編集-->更新処理:/xeno/update/:number
+一覧表示-->詳細表示:/me/xeno/:number
+一覧表示-->新規登録:/me/xeno/create
+新規登録-->新規登録処理:/me/post /xeno
+詳細表示-->編集:/me/xeno/edit/:number
+編集-->更新処理:/me/xeno/update/:number
 更新処理-->編集
-詳細表示-->削除:/xeno/delete/:number
+詳細表示-->削除:/me/xeno/delete/:number
 
 ```
 
