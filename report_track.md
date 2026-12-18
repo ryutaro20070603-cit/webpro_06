@@ -79,20 +79,13 @@ stateDiagram-v2
 
 /spokon --> /spokon/0:メジャー
 /spokon --> /spokon/1:弱虫ペダル
-/spokon --> /spokon/2:ダイヤのA
-/spokon --> /spokon/3:スラムダンク
-/spokon --> /spokon/4:黒子のバスケ
-/spokon --> /spokon/5:ベイビーステップ
-/spokon --> /spokon/6:イナズマイレブン
-/spokon --> /spokon/7:ブルーロック
+/spokon --> /spokon/2:スラムダンク
+/spokon --> /spokon/3:ウマ娘
+
 /spokon/0-->トップへ戻る
 /spokon/1-->トップへ戻る
 /spokon/2-->トップへ戻る
-/spokon/3-->トップへ戻る
-/spokon/4-->トップへ戻る
-/spokon/5-->トップへ戻る
-/spokon/6-->トップへ戻る
-/spokon/7-->トップへ戻る
+/spokon/3 --> トップへ戻る
 
 ```
 
