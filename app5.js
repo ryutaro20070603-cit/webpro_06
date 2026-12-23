@@ -24,6 +24,43 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
+let comic = [
+  {
+    id:1, name:"メジャー",genre:"スポーツ",outhor:"満田拓也",first:"1994/7/20",volume:"78(完)",
+    summary:"プロ野球選手本田茂治の息子，茂野吾郎の野球人生を描いた漫画．小学生時代からメジャーリーグでの活躍までが，吾郎の成長と共に描かれている．" 
+  },
+  {
+    id:2, name:"弱虫ペダル",genre:"スポーツ",outhor:"渡邉航",first:"2008/2/21",volume:"103(連載中)",
+    summary:"総北高校の自転車部がインターハイでの優勝を目指す物語．頭脳戦が豊富で，かつ全てのキャラクターがとにかく全力を尽くして走るのが魅力．シャウトの癖が強い．" 
+  },
+  {
+id:3, name:"宇宙兄弟",genre:"ドラマ",outhor:"小山宙哉",first:"2007/12/6",volume:"46(完)",
+    summary:"南波六太を主人公として，宇宙飛行士の活躍を描いた物語．心に響く発言が多く，自分の視野を広げてくれる漫画．" 
+  },
+  {
+    id:4, name:"ウマ娘シンデレラグレイ",genre:"スポーツ",outhor:"久住太陽",first:"2020/6/11",volume:"24(完)",
+    summary:"実際に存在する競走馬オグリキャップのレース生涯を擬人化した女性を通して描いた漫画．レース中は頭脳戦と熱い実力勝負が続き，シリアスとギャグの緩急が良い．" 
+  },
+  {
+    id:5, name:"ひゃくえむ",genre:"スポーツ",outhor:"魚豊",first:"2018/11/6",volume:"5(完)",summary:"天才トガシの陸上競技人生を描いた漫画．競技者の思想が突き詰められていて，読んでいると走る衝動が抑えられなくなる漫画" 
+  },
+  {
+    id:6, name:"囚人リク",genre:"サスペンス",outhor:"瀬口忍",first:"2011/2/10",volume:"38(完)",
+    summary:"東京に隕石が落ちて格差社会が出来上がった日本で，そんな日本を作った独裁者に立ち向かう漫画．話が進むごとにキャラクターがどんどん格好良く見えてくるのが魅力．" 
+  },
+];
+
+let track = [
+  {id:1,name:"船橋陸上競技場",location:"船橋市",access:"京成バス千葉ウエストで「市立体育館・市民プール入口」下車徒歩５分",time:"夏季9:00~19:00冬季9:00~17:00",fee:"2時間280円",note:"なし"},
+  {id:2,name:"鎌ヶ谷福太郎スタジアム",location:"鎌ヶ谷市",access:"新鎌ヶ谷駅から徒歩25分",time:"夏季5:00~19:00冬季7:00~17:00",fee:"200円",note:"なし"},
+  {id:3,name:"夢の島陸上競技場",location:"江東区",access:"新木場駅から徒歩5分",time:"夏季9:00~21:00冬季9:00~17:00",fee:"450円",note:"なし"},
+  {id:4,name:"スピアーズ江戸陸フィールド",location:"江戸川区",access:"西葛西駅から徒歩15分",time:"9:00~21:00",fee:"9:00~17:00は230円，以降340円",note:"なし"},
+  {id:5,name:"稲毛千葉県総合スポーツセンター第二陸上競技場",location:"稲毛区",access:"スポーツセンター駅から徒歩5分",time:"9:00~17:00",fee:"1時間70円",note:"第一陸上競技場は一般利用不可"},
+  {id:6,name:"",location:"八千代市総合グラウンド",access:"村上駅徒歩15分",time:"9:00~21:00",fee:"平日140円，休日160円",note:"なし"},
+  {id:7,name:"国府台陸上競技場",location:"市川市",access:"京成バスで「和洋女子大前」下車徒歩２分",time:"9:00~21:00",fee:"市民350円，市民以外950円",note:"なし"},
+
+];
+
 app.get("/keiyo",(req,res)=>{
 
   res.render('db2',{data:station});
@@ -122,23 +159,7 @@ app.get("/icon", (req, res) => {
   res.render('icon', { filename:"./public/Apple_logo_black.svg", alt:"Apple Logo"});
 });
 
-app.get("/omikuji1", (req, res) => {
-  const num = Math.floor( Math.random() * 6 + 1 );
-  let luck = '';
-  if( num==1 ) luck = '大吉';
-  else if( num==2 ) luck = '中吉';
 
-  res.send( '今日の運勢は' + luck + 'です' );
-});
-
-app.get("/omikuji2", (req, res) => {
-  const num = Math.floor( Math.random() * 6 + 1 );
-  let luck = '';
-  if( num==1 ) luck = '大吉';
-  else if( num==2 ) luck = '中吉';
-
-  res.render( 'omikuji2', {result:luck} );
-});
 
 app.get("/janken", (req, res) => {
   let hand = req.query.hand;
@@ -170,41 +191,8 @@ app.get("/janken", (req, res) => {
   res.render( 'janken', display );
 });
 
-app.get("/janken2",(req,res)=>{
-  let hand=req.query.hand;
-  let win =Number(req.query.win);
-  let total = Number(req.query.total);
-  console.log({hand,win,total});
-  const num=Math.floor(Math.random()*3+1);
-  let cpu='';
-  let judgement='';
-  if(num==1)cpu='グー';
-  if(num==2)cpu='チョキ';
-  else cpu='パー';
-
-  
-
-
-  
- judgement = '勝ち';
-  win += 1;
-  total += 1;
-  const display = {
-    your: hand,
-    cpu: cpu,
-    judgement: judgement,
-    win: win,
-    total: total
-  }
-  res.render( 'janken', display );
-})
-
-app.get("/button", (req, res) => {
-  const value = req.query.text;
 
 
 
-
-});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

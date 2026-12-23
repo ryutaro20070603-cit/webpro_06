@@ -77,16 +77,19 @@ stateDiagram-v2
 
 
 
-/spokon --> /spokon/0:メジャー
-/spokon --> /spokon/1:弱虫ペダル
-/spokon --> /spokon/2:スラムダンク
-/spokon --> /spokon/3:ウマ娘
+/comic --> /comic/0:メジャー
+/comic --> /comic/1:弱虫ペダル
+/comic --> /comic/2:宇宙兄弟
+/comic --> /comic/3:ウマ娘
+/comic --> /comic/4:ひゃくえむ
+/comic --> /comic/5:囚人リク
 
-/spokon/0-->トップへ戻る
-/spokon/1-->トップへ戻る
-/spokon/2-->トップへ戻る
-/spokon/3 --> トップへ戻る
-
+/comic/0-->/comic
+/comic/1-->/comic
+/comic/2-->/comic
+/comic/3 --> /comic
+/comic/4 --> /comic
+/comic/5 --> /comic
 ```
 
 #### /xenoのページ遷移図
