@@ -24,6 +24,8 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
+
+
 let comic = [
   {
     id:1, name:"メジャー",genre:"スポーツ",outhor:"満田拓也",first:"1994/7/20",volume:"78(完)",
@@ -58,7 +60,19 @@ let track = [
   {id:5,name:"稲毛千葉県総合スポーツセンター第二陸上競技場",location:"稲毛区",access:"スポーツセンター駅から徒歩5分",time:"9:00~17:00",fee:"1時間70円",note:"第一陸上競技場は一般利用不可"},
   {id:6,name:"",location:"八千代市総合グラウンド",access:"村上駅徒歩15分",time:"9:00~21:00",fee:"平日140円，休日160円",note:"なし"},
   {id:7,name:"国府台陸上競技場",location:"市川市",access:"京成バスで「和洋女子大前」下車徒歩２分",time:"9:00~21:00",fee:"市民350円，市民以外950円",note:"なし"},
+];
 
+let xeno =[
+  {id:1,name:" Xenoblade",date:"2010/6/10",
+    pro:"巨神と機神．かつて互いの存亡をかけて戦った二柱の神．壮絶な戦いの果てに神は骸となり，，やがて生命の栄える大地となった",
+    outline:"巨神の骸の上で暮らす主人公シュルク．",
+    time:"",
+    character:"",
+    charm:""},
+  {id:2,name:"XenobladeX",date:"2015/4/29",pro:"",outline:"",time:"",character:"",charm:""},
+  {id:3,name:"Xenoblade2",date:"2017/1/21",pro:"",outline:"",time:"",character:"",charm:""},
+  {id:4,name:"Xenoblade3",date:"2022/7/29",pro:"",outline:"",time:"",character:"",charm:""},
+  {id:5,name:"Xenoblade genesis",date:"2027/4",pro:"",outline:"",time:"",character:"",charm:""},
 ];
 
 app.get("/keiyo",(req,res)=>{
@@ -74,6 +88,13 @@ app.get("/keiyo_add",(req,res)=>{
   station.push(newdata);
   res.redirect('/public/keiyo_add.html');
 });
+
+app.get("/report",(req,res)=>{
+
+  res.render('report.ejs');
+})
+
+
 
 //一覧表示
 app.get("/keiyo2",(req,res)=>{
@@ -92,8 +113,8 @@ app.get("/keiyo2/:number",(req,res)=>{
   const number=req.params.number;
   const detail=station2[number];
 
-  res.render('keiyo2_detail',{data:detail});
-});
+  res.render('keiyo2_detail',{data:detail,number:number});
+});//配列内番号で統合するために，numberも一緒に送る
 
 // Delete
 app.get("/keiyo2/delete/:number", (req, res) => {
@@ -129,10 +150,11 @@ app.get("/keiyo2/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = station2[ number ];
-  res.render('keiyo2_edit', {id: number, data: detail} );
+  res.render('keiyo2_edit', {number: number, data: detail} );
 });
 
 // Update
+
 app.post("/keiyo2/update/:number", (req, res) => {
   // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
