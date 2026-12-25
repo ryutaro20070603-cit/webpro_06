@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>近隣の陸上競技場</title>
+</head>
+<body>
+  <h2>近隣の陸上競技場</h2>
+  <table>
+    <tr><th>ID</th><th>所在地</th><th style="text-align: left;">競技場名</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><%= row.location %></td>
+        <td><a href="/report/track/<%= number %>"><%= row.name %></a></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/report/track/create">追加</a>
+  <a href="/report">TOPページへ戻る</a>
+</body>
+</html>

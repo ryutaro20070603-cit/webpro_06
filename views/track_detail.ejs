@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th style="text-align: left;">データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>所在地</td><td><%= data.location %></td></tr>
+    <tr><td>競技場名</td><td><%= data.name %></td></tr>
+    <tr><td>アクセス</td><td><%= data.access %></td></tr>
+    <tr><td>利用時間</td><td><%= data.time %></td></tr>
+    <tr><td>料金</td><td><%= data.fee %></td></tr>
+    <tr><td>備考</td><td><%= data.note %></td></tr>
+  </table>
+  <a href="/report/track/edit/<%= number %>">編集</a>
+  <a href="/report/track">競技場一覧に戻る</a>
+  <a href="/report/track/delete/<%= number %>">削除</a>
+</body>
+</html>

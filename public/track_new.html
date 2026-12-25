@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+</head>
+<body>
+    <form action="/report/track" method="POST">
+        <input type="text" name="location" required>
+        <label for="location">location:</label><br>
+        <input type="text" name="name" required>
+        <label for="name">name:</label><br>
+        <input type="text" name="access">
+        <label for="access">access:</label><br>
+        <input type="text" name="time" required>
+        <label for="time">time:</label><br>
+        <input type="text" name="fee" required>
+        <label for="fee">fee:</label><br>
+        <input type="text" name="note">
+        <label for="note">note:</label><br>
+        <input type="submit" values="登録">
+    </form>
+    
+    <a href="/report/track">競技場一覧に戻る</a>
+</body>
+</html>

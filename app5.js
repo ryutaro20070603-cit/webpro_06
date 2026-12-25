@@ -1,3 +1,4 @@
+"use strict";
 const express = require("express");
 const app = express();
 
@@ -28,38 +29,39 @@ let station2 = [
 
 let comic = [
   {
-    id:1, name:"メジャー",genre:"スポーツ",outhor:"満田拓也",first:"1994/7/20",volume:"78(完)",
-    summary:"プロ野球選手本田茂治の息子，茂野吾郎の野球人生を描いた漫画．小学生時代からメジャーリーグでの活躍までが，吾郎の成長と共に描かれている．" 
+    id:1, genre:"スポーツ", name:"メジャー",outhor:"満田拓也",first:"1994/7/20",volume:"78(完)",
+    summary:"プロ野球選手本田茂治の息子，茂野吾郎の野球人生を描いた漫画．小学生時代からメジャーリーグでの活躍までが，吾郎の成長と共に描かれている．"
   },
   {
-    id:2, name:"弱虫ペダル",genre:"スポーツ",outhor:"渡邉航",first:"2008/2/21",volume:"103(連載中)",
-    summary:"総北高校の自転車部がインターハイでの優勝を目指す物語．頭脳戦が豊富で，かつ全てのキャラクターがとにかく全力を尽くして走るのが魅力．シャウトの癖が強い．" 
+    id:2, genre:"スポーツ", name:"弱虫ペダル",outhor:"渡邉航",first:"2008/2/21",volume:"103(連載中)",
+    summary:"総北高校の自転車部がインターハイでの優勝を目指す物語．頭脳戦が豊富で，かつ全てのキャラクターがとにかく全力を尽くして走るのが魅力．シャウトの癖が強い．"
   },
   {
-id:3, name:"宇宙兄弟",genre:"ドラマ",outhor:"小山宙哉",first:"2007/12/6",volume:"46(完)",
-    summary:"南波六太を主人公として，宇宙飛行士の活躍を描いた物語．心に響く発言が多く，自分の視野を広げてくれる漫画．" 
+    id:3, genre:"ドラマ", name:"宇宙兄弟",outhor:"小山宙哉",first:"2007/12/6",volume:"46(完)",
+    summary:"南波六太を主人公として，宇宙飛行士の活躍を描いた物語．心に響く発言が多く，自分の視野を広げてくれる漫画．"
   },
   {
-    id:4, name:"ウマ娘シンデレラグレイ",genre:"スポーツ",outhor:"久住太陽",first:"2020/6/11",volume:"24(完)",
-    summary:"実際に存在する競走馬オグリキャップのレース生涯を擬人化した女性を通して描いた漫画．レース中は頭脳戦と熱い実力勝負が続き，シリアスとギャグの緩急が良い．" 
+    id:4, genre:"スポーツ", name:"ウマ娘シンデレラグレイ",outhor:"久住太陽",first:"2020/6/11",volume:"24(完)",
+    summary:"実際に存在する競走馬オグリキャップのレース生涯を擬人化した女性を通して描いた漫画．レース中は頭脳戦と熱い実力勝負が続き，シリアスとギャグの緩急が良い．"
   },
   {
-    id:5, name:"ひゃくえむ",genre:"スポーツ",outhor:"魚豊",first:"2018/11/6",volume:"5(完)",summary:"天才トガシの陸上競技人生を描いた漫画．競技者の思想が突き詰められていて，読んでいると走る衝動が抑えられなくなる漫画" 
+    id:5, genre:"スポーツ", name:"ひゃくえむ",outhor:"魚豊",first:"2018/11/6",volume:"5(完)",
+    summary:"天才トガシの陸上競技人生を描いた漫画．競技者の思想が突き詰められていて，読んでいると走る衝動が抑えられなくなる漫画"
   },
   {
-    id:6, name:"囚人リク",genre:"サスペンス",outhor:"瀬口忍",first:"2011/2/10",volume:"38(完)",
-    summary:"東京に隕石が落ちて格差社会が出来上がった日本で，そんな日本を作った独裁者に立ち向かう漫画．話が進むごとにキャラクターがどんどん格好良く見えてくるのが魅力．" 
+    id:6, genre:"サスペンス", name:"囚人リク",outhor:"瀬口忍",first:"2011/2/10",volume:"38(完)",
+    summary:"東京に隕石が落ちて格差社会が出来上がった日本で，そんな日本を作った独裁者に立ち向かう漫画．話が進むごとにキャラクターがどんどん格好良く見えてくるのが魅力．"
   },
 ];
 
 let track = [
-  {id:1,name:"船橋陸上競技場",location:"船橋市",access:"京成バス千葉ウエストで「市立体育館・市民プール入口」下車徒歩５分",time:"夏季9:00~19:00冬季9:00~17:00",fee:"2時間280円",note:"なし"},
-  {id:2,name:"鎌ヶ谷福太郎スタジアム",location:"鎌ヶ谷市",access:"新鎌ヶ谷駅から徒歩25分",time:"夏季5:00~19:00冬季7:00~17:00",fee:"200円",note:"なし"},
-  {id:3,name:"夢の島陸上競技場",location:"江東区",access:"新木場駅から徒歩5分",time:"夏季9:00~21:00冬季9:00~17:00",fee:"450円",note:"なし"},
-  {id:4,name:"スピアーズ江戸陸フィールド",location:"江戸川区",access:"西葛西駅から徒歩15分",time:"9:00~21:00",fee:"9:00~17:00は230円，以降340円",note:"なし"},
-  {id:5,name:"稲毛千葉県総合スポーツセンター第二陸上競技場",location:"稲毛区",access:"スポーツセンター駅から徒歩5分",time:"9:00~17:00",fee:"1時間70円",note:"第一陸上競技場は一般利用不可"},
-  {id:6,name:"",location:"八千代市総合グラウンド",access:"村上駅徒歩15分",time:"9:00~21:00",fee:"平日140円，休日160円",note:"なし"},
-  {id:7,name:"国府台陸上競技場",location:"市川市",access:"京成バスで「和洋女子大前」下車徒歩２分",time:"9:00~21:00",fee:"市民350円，市民以外950円",note:"なし"},
+  {id:1,location:"船橋市",name:"船橋陸上競技場",access:"京成バス千葉ウエストで「市立体育館・市民プール入口」下車徒歩５分",time:"夏季9:00~19:00冬季9:00~17:00",fee:"2時間280円",note:"なし"},
+  {id:2,location:"鎌ヶ谷市",name:"鎌ヶ谷福太郎スタジアム",access:"新鎌ヶ谷駅から徒歩25分",time:"夏季5:00~19:00冬季7:00~17:00",fee:"200円",note:"なし"},
+  {id:3,location:"江東区",name:"夢の島陸上競技場",access:"新木場駅から徒歩5分",time:"夏季9:00~21:00冬季9:00~17:00",fee:"450円",note:"なし"},
+  {id:4,location:"江戸川区",name:"スピアーズ江戸陸フィールド",access:"西葛西駅から徒歩15分",time:"9:00~21:00",fee:"9:00~17:00は230円，以降340円",note:"なし"},
+  {id:5,location:"稲毛区",name:"稲毛千葉県総合スポーツセンター第二陸上競技場",access:"スポーツセンター駅から徒歩5分",time:"9:00~17:00",fee:"1時間70円",note:"第一陸上競技場は一般利用不可"},
+  {id:6,location:"八千代市",name:"八千代総合グラウンド",access:"村上駅徒歩15分",time:"9:00~21:00",fee:"平日140円，休日160円",note:"なし"},
+  {id:7,location:"市川市",name:"国府台陸上競技場",access:"京成バスで「和洋女子大前」下車徒歩２分",time:"9:00~21:00",fee:"市民350円，市民以外950円",note:"なし"},//コピー元はchatGPTにある
 ];
 
 let xeno =[
@@ -75,6 +77,8 @@ let xeno =[
   {id:5,name:"Xenoblade genesis",date:"2027/4",pro:"",outline:"",time:"",character:"",charm:""},
 ];
 
+//%%%%%%%%%%%%%%%↓授業資料↓%%%%%%%%%%%%%//
+
 app.get("/keiyo",(req,res)=>{
 
   res.render('db2',{data:station});
@@ -89,12 +93,82 @@ app.get("/keiyo_add",(req,res)=>{
   res.redirect('/public/keiyo_add.html');
 });
 
+//%%%%%%%%%%%%%%%%%↓/report↓%%%%%%%%%//
+
 app.get("/report",(req,res)=>{
 
   res.render('report.ejs');
 })
 
+//%%%%%%%%%%%↓track↓%%%%%%%%%%%%%%%%%%%%//
 
+//一覧表示
+app.get("/report/track",(req,res)=>{
+//データベースとのやり取り
+  res.render('track',{data:track});
+});
+
+// Create
+app.get("/report/track/create", (req, res) => {
+  res.redirect('/public/track_new.html');
+});
+
+//read
+app.get("/report/track/:number",(req,res)=>{
+
+  const number=req.params.number;
+  const detail=track[number];
+
+  res.render('track_detail',{data:detail,number:number});
+});//配列内番号で統合するために，numberも一緒に送る
+
+// Delete
+app.get("/report/track/delete/:number", (req, res) => {
+
+  track.splice( req.params.number, 1 );
+  res.redirect('/report/track' );
+});
+
+// Create
+app.post("/report/track", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = track.length + 1;
+  const name = req.body.location;
+  const location = req.body.name;
+  const access = req.body.access;
+  const time = req.body.time;
+  const fee = req.body.fee;
+  const note = req.body.note;
+  track.push( { id: id, location: location, name: name, access: access, time: time, fee: fee, note: note } );
+  console.log( track );
+  res.render('track', {data: track} );
+});
+
+// Edit
+app.get("/report/track/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = track[ number ];
+  res.render('track_edit', {number: number, data: detail} );
+});
+
+// Update
+
+app.post("/report/track/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  track[req.params.number].location = req.body.location;
+  track[req.params.number].name = req.body.name;
+  track[req.params.number].access = req.body.access;
+  track[req.params.number].time = req.body.time;
+  track[req.params.number].fee = req.body.fee;
+  track[req.params.number].note = req.body.note;
+
+  console.log( track );
+  res.redirect('/report/track' );
+});
+
+//%%%%%%%%%%%%%%%%%%%%↓keiyo2↓%%%%%%%%%%%%%%%%%//
 
 //一覧表示
 app.get("/keiyo2",(req,res)=>{
@@ -118,14 +192,6 @@ app.get("/keiyo2/:number",(req,res)=>{
 
 // Delete
 app.get("/keiyo2/delete/:number", (req, res) => {
-  // 本来は削除の確認ページを表示する
-  
-
-  // 本来は削除する番号が存在するか厳重にチェックする
-
-
-  // 本来ならここにDBとのやり取りが入る
-
 
   station2.splice( req.params.number, 1 );
   res.redirect('/keiyo2' );
@@ -167,54 +233,6 @@ app.post("/keiyo2/update/:number", (req, res) => {
   res.redirect('/keiyo2' );
 });
 
-app.get("/hello1", (req, res) => {
-  const message1 = "Hello world";
-  const message2 = "Bon jour";
-  res.render('show', { greet1:message1, greet2:message2});
-});
-
-app.get("/hello2", (req, res) => {
-  res.render('show', { greet1:"Hello world", greet2:"Bon jour"});
-});
-
-app.get("/icon", (req, res) => {
-  res.render('icon', { filename:"./public/Apple_logo_black.svg", alt:"Apple Logo"});
-});
-
-
-
-app.get("/janken", (req, res) => {
-  let hand = req.query.hand;
-  let win = Number( req.query.win );
-  let total = Number( req.query.total );
-  console.log( {hand, win, total});
-  const num = Math.floor( Math.random() * 3 + 1 );
-  let cpu = '';
-  let judgement = '';
-  if( num==1 ) cpu = 'グー';
-  else if( num==2 ) cpu = 'チョキ';
-  else cpu = 'パー';
-  // ここに勝敗の判定を入れる
-  // 以下の数行は人間の勝ちの場合の処理なので，
-  // 判定に沿ってあいこと負けの処理を追加する
-
-
-
-  judgement = '勝ち';
-  win += 1;
-  total += 1;
-  const display = {
-    your: hand,
-    cpu: cpu,
-    judgement: judgement,
-    win: win,
-    total: total
-  }
-  res.render( 'janken', display );
-});
-
-
-
-
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%//
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

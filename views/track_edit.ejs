@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/report/track/update/<%= number %>" method="POST">
+    <table>
+      <tr><th>項目</th><th style="text-align: left;">データ</th></tr>
+      <tr><td>所在地</td><td><input type="text" name="location" value="<%= data.location %>"></td></tr>
+      <tr><td>競技場名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>アクセス</td><td><input type="text" name="access" value="<%= data.access %>"></td></tr>
+      <tr><td>利用時間</td><td><input type="text" name="time" value="<%= data.time %>"></td></tr>
+      <tr><td>料金</td><td><input type="text" name="fee" value="<%= data.fee %>"></td></tr>
+      <tr><td>備考</td><td><input type="text" name="note" value="<%= data.note %>"></td></tr>
+    </table>
+    <input type="submit" values="登録">
+  </form>
+  <a href="/report/track/">競技場一覧に戻る</a>
+</body>
+</html>
