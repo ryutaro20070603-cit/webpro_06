@@ -144,7 +144,7 @@ app.get("/report/track/delete/:number", (req, res) => {
 app.post("/report/track", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const id = track.length + 1;
-  const lacation = req.body.location;
+  const location = req.body.location;
   const name = req.body.name;
   const access = req.body.access;
   const time = req.body.time;
@@ -218,7 +218,7 @@ app.post("/report/comic", (req, res) => {
   const first = req.body.first;
   const volume= req.body.volume;
   const summary = req.body.summary;
-  comic.push( { id: id, genre: genre, name: name, outhor: outhor, fitst: first, volume: volume, summary: summary } );
+  comic.push( { id: id, genre: genre, name: name, outhor: outhor, first: first, volume: volume, summary: summary } );
   console.log( comic );
   res.render('comic', {data: comic} );
 });
@@ -245,6 +245,74 @@ app.post("/report/comic/update/:number", (req, res) => {
 
   console.log( comic );
   res.redirect('/report/comic' );
+});
+
+//%%%%%%%%%%%↓xeno↓%%%%%%%%%%%%%%%%%%%%//
+
+//一覧表示
+app.get("/report/xeno",(req,res)=>{
+//データベースとのやり取り
+  res.render('xeno',{data:xeno});
+});
+
+// Create
+app.get("/report/xeno/create", (req, res) => {
+  res.redirect('/public/xeno_new.html');
+});
+
+//read
+app.get("/report/xeno/:number",(req,res)=>{
+
+  const number=req.params.number;
+  const detail=xeno[number];
+
+  res.render('xeno_detail',{data:detail,number:number});
+});//配列内番号で統合するために，numberも一緒に送る
+
+// Delete
+app.get("/report/xeno/delete/:number", (req, res) => {
+
+  xeno.splice( req.params.number, 1 );
+  res.redirect('/report/xeno' );
+});
+
+// Create
+app.post("/report/xeno", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = xeno.length + 1;
+  const date = req.body.date;
+  const name = req.body.name;
+  const pro = req.body.pro;
+  const outline = req.body.outline;
+  const time = req.body.time;
+  const charm = req.body.charm;
+  xeno.push( { id: id, date: date, name: name, pro: pro, outline: outline, time: time, charm: charm } );
+  console.log( xeno );
+  res.render('xeno', {data: xeno} );
+});
+
+// Edit
+app.get("/report/xeno/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = xeno[ number ];
+  res.render('xeno_edit', {number: number, data: detail} );
+});
+
+// Update
+
+app.post("/report/xeno/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  xeno[req.params.number].date = req.body.date;
+  xeno[req.params.number].name = req.body.name;
+  xeno[req.params.number].pro = req.body.pro;
+  xeno[req.params.number].outline = req.body.outline;
+  xeno[req.params.number].time = req.body.time;
+  xeno[req.params.number].charm = req.body.charm;
+
+  console.log( xeno );
+  res.redirect('/report/xeno' );
 });
 
 //%%%%%%%%%%%%%%%%%%%%↓keiyo2↓%%%%%%%%%%%%%%%%%//

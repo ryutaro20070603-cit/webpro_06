@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/report/xeno/update/<%= number %>" method="POST">
+    <table>
+      <tr><th>項目</th><th style="text-align: left;">データ</th></tr>
+      <tr><td>発売日</td><td><input type="text" name="date" value="<%= data.date %>"></td></tr>
+      <tr><td>タイトル</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>プロローグ</td><td><input type="text" name="pro" value="<%= data.pro %>"></td></tr>
+      <tr><td>概要</td><td><input type="text" name="outline" value="<%= data.outline %>"></td></tr>
+      <tr><td>推定プレイ時間</td><td><input type="text" name="time" value="<%= data.time %>"></td></tr>
+      <tr><td>魅力</td><td><input type="text" name="charm" value="<%= data.charm %>"></td></tr>
+    </table>
+    <input type="submit" values="登録">
+  </form>
+  <a href="/report/xeno/">タイトル一覧に戻る</a>
+</body>
+</html>
