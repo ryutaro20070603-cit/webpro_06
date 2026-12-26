@@ -46,7 +46,7 @@ let comic = [
   },
   {
     id:5, genre:"スポーツ", name:"ひゃくえむ",outhor:"魚豊",first:"2018/11/6",volume:"5(完)",
-    summary:"天才トガシの陸上競技人生を描いた漫画．競技者の思想が突き詰められていて，読んでいると走る衝動が抑えられなくなる漫画"
+    summary:"天才トガシの陸上競技人生を描いた漫画．競技者の思想が突き詰められていて，読んでいると走る衝動が抑えられなくなる漫画．"
   },
   {
     id:6, genre:"サスペンス", name:"囚人リク",outhor:"瀬口忍",first:"2011/2/10",volume:"38(完)",
@@ -65,16 +65,27 @@ let track = [
 ];
 
 let xeno =[
-  {id:1,name:" Xenoblade",date:"2010/6/10",
+  {id:1,date:"2010/6/10",name:" Xenoblade",
     pro:"巨神と機神．かつて互いの存亡をかけて戦った二柱の神．壮絶な戦いの果てに神は骸となり，，やがて生命の栄える大地となった",
-    outline:"巨神の骸の上で暮らす主人公シュルク．",
-    time:"",
-    character:"",
-    charm:""},
-  {id:2,name:"XenobladeX",date:"2015/4/29",pro:"",outline:"",time:"",character:"",charm:""},
-  {id:3,name:"Xenoblade2",date:"2017/1/21",pro:"",outline:"",time:"",character:"",charm:""},
-  {id:4,name:"Xenoblade3",date:"2022/7/29",pro:"",outline:"",time:"",character:"",charm:""},
-  {id:5,name:"Xenoblade genesis",date:"2027/4",pro:"",outline:"",time:"",character:"",charm:""},
+    outline:"世界は巨神の大地「巨神界」と機神の大地「機神界」に別れ戦争を続けていた．巨神の骸の上で暮らす主人公シュルク．彼は機神界の敵，機神兵に襲撃される故郷を守るためにモナドを手にとり機神兵に立ち向かう．",
+    time:"60時間",
+    charm:"ゼノブレイドシリーズの特徴を体現したかのような初代であり，王道の冒険とストーリーが楽しめる．シリーズを通して特有の独特な世界観で，マップ探索を楽しみたい人にもおすすめ．2,3のストーリーと繋がっている部分があるため，プレイすることで次回作がより楽しめるためぜひ最初にやってほしい．推定プレイ時間は他作品と比べてやや短い．"},
+  {id:2,date:"2015/4/29",name:"XenobladeX",
+    pro:"2056年，地球は異星文明同士の戦争に巻き込まれ焦土と化した．人々は恒星間移民船に乗り，地球を脱出．交戦を免れ宇宙へ脱出できたのは，主人公の乗る脱出戦「白鯨」を含めたごくわずかであった．白鯨は異星文明の追撃を受け大破するも，未知の惑星「ミラ」に不時着した．人類はミラを第二の故郷とするために，白鯨の残骸を集め，ミラの開拓を進める．",
+    outline:"主人公は，この惑星で人類の生存と新たな生活基盤の確立を目指す組織「BLADE」の一員として活動することになる．惑星の開拓・異星人との交流など，未知の惑星で多様な価値観と共に生活していくことになる．",
+    time:"70時間",
+    charm:"プレイヤー自身が主人公として登場するゼノブレイドシリーズ唯一の作品．難解なストーリーと大規模な探索要素が魅力．1,2,3と直接的な関係はないため，単体でも十分楽しめる．マップがシリーズ随一で圧倒的に広く，全ての土地が一つのワールドとして繋がっているため，ロードの時間がないのも魅力の一つ．人型兵器「ドール」に乗ってのマップ探索も爽快．探索を十分しようとすると，推定クリア時間の倍以上の時間がかかる．"},
+  {id:3,date:"2017/1/21",name:"Xenoblade2",
+    pro:"果てしない雲海の上に浮かぶ超巨大生物「巨神獣(アルス)」の行き交う世界「アルスト」．世界の中央にそびえ立つ世界樹の上には「楽園」があると言われている．人々は亜種生命体「ブレイド」と共に生活しており，ブレイドを生み出した人間はドライバーとしてブレイドとともに成長していく．",
+    outline:"サルベージャーとして働く主人公・レックスは，古代船の引き上げを引き受け，そこで「天の聖杯」ホムラと出会う．レックスは，ホムラとのある約束のために，世界樹の上にあると言われている楽園を目指す．",
+    time:"100時間",
+    charm:"数多くのブレイドが存在し，それぞれのブレイドで戦闘スタイルが異なる．ブレイドとドライバーが協力して戦う戦闘システムは唯一無二で，奥深い戦闘が楽しめる．ゼノブレイドシリーズの世界が生まれた根幹の理由が明かされ，1の不明点が大きく明かされることになる．"},
+  {id:4,date:"2022/7/29",name:"Xenoblade3",
+    pro:"相争う二つの巨大な軍事国家「ケヴェス」と「アグヌス」．国民は生まれた時から戦うことを義務付けられており，彼らの寿命は10年．戦場を生き抜いて寿命を全うし，女王の前で「成人の儀」を受けることが彼らの最大の名誉であった．しかし，多くの兵士は戦場で命を落とし「おくりびと」の音色によって粒子となって消えていく．",
+    outline:"ケヴェスの兵士ノアは，突如現れた強いエネルギーを持つ物体の調査の任に就き，そこでアグヌスの兵士ミオと対峙する．ある出来事をきっかけに，彼らはこれまでの常識を疑いはじめ，世界の真実を知るための旅に出る．",
+    time:"90時間",
+    charm:"登場人物の寿命が10年という独特すぎる世界観を持つ今作．命の意味やなぜ生きるのかなど，哲学的なテーマを背骨としてストーリーが進む．主要キャラクター6名の思想や悩みが丁寧に描かれている．戦闘は多少難解だが自由度が高く，シリーズの総決算と言える作品．"},
+  {id:5,date:"2027/4",name:"Xenoblade genesis",pro:"公開待ち",outline:"公開待ち",time:"-",charm:"-"},
 ];
 
 //%%%%%%%%%%%%%%%↓授業資料↓%%%%%%%%%%%%%//
@@ -133,8 +144,8 @@ app.get("/report/track/delete/:number", (req, res) => {
 app.post("/report/track", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const id = track.length + 1;
-  const name = req.body.location;
-  const location = req.body.name;
+  const lacation = req.body.location;
+  const name = req.body.name;
   const access = req.body.access;
   const time = req.body.time;
   const fee = req.body.fee;
@@ -166,6 +177,74 @@ app.post("/report/track/update/:number", (req, res) => {
 
   console.log( track );
   res.redirect('/report/track' );
+});
+
+//%%%%%%%%%%%%↓comic↓%%%%%%%%%%%%%%%%%%//
+
+//一覧表示
+app.get("/report/comic",(req,res)=>{
+//データベースとのやり取り
+  res.render('comic',{data:comic});
+});
+
+// Create
+app.get("/report/comic/create", (req, res) => {
+  res.redirect('/public/comic_new.html');
+});
+
+//read
+app.get("/report/comic/:number",(req,res)=>{
+
+  const number=req.params.number;
+  const detail=comic[number];
+
+  res.render('comic_detail',{data:detail,number:number});
+});//配列内番号で統合するために，numberも一緒に送る
+
+// Delete
+app.get("/report/comic/delete/:number", (req, res) => {
+
+  comic.splice( req.params.number, 1 );
+  res.redirect('/report/comic' );
+});
+
+// Create
+app.post("/report/comic", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = track.length + 1;
+  const genre = req.body.genre;
+  const name = req.body.name;
+  const outhor = req.body.outhor;
+  const first = req.body.first;
+  const volume= req.body.volume;
+  const summary = req.body.summary;
+  comic.push( { id: id, genre: genre, name: name, outhor: outhor, fitst: first, volume: volume, summary: summary } );
+  console.log( comic );
+  res.render('comic', {data: comic} );
+});
+
+// Edit
+app.get("/report/comic/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = comic[ number ];
+  res.render('comic_edit', {number: number, data: detail} );
+});
+
+// Update
+
+app.post("/report/comic/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  comic[req.params.number].genre = req.body.genre;
+  comic[req.params.number].name = req.body.name;
+  comic[req.params.number].outhor = req.body.outhor;
+  comic[req.params.number].first = req.body.first;
+  comic[req.params.number].volume = req.body.volume;
+  comic[req.params.number].summary = req.body.summary;
+
+  console.log( comic );
+  res.redirect('/report/comic' );
 });
 
 //%%%%%%%%%%%%%%%%%%%%↓keiyo2↓%%%%%%%%%%%%%%%%%//

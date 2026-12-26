@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+</head>
+<body>
+    <form action="/report/comic" method="POST">
+        <input type="text" name="genre" required>
+        <label for="genre">genre:</label><br>
+        <input type="text" name="name" required>
+        <label for="name">name:</label><br>
+        <input type="text" name="outhor">
+        <label for="outhor">outhor:</label><br>
+        <input type="text" name="first" required>
+        <label for="first">first:</label><br>
+        <input type="text" name="volume" required>
+        <label for="volume">volume:</label><br>
+        <input type="text" name="summary">
+        <label for="summary">summary:</label><br>
+        <input type="submit" values="登録">
+    </form>
+    
+    <a href="/report/comic">競技場一覧に戻る</a>
+</body>
+</html>

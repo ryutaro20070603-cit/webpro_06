@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th style="text-align: left;">データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
+    <tr><td>作品名</td><td><%= data.name %></td></tr>
+    <tr><td>著者</td><td><%= data.outhor %></td></tr>
+    <tr><td>初版発行日</td><td><%= data.first %></td></tr>
+    <tr><td>総巻数および完結状況</td><td><%= data.volume %></td></tr>
+    <tr><td>説明</td><td><%= data.summary %></td></tr>
+  </table>
+  <a href="/report/comic/edit/<%= number %>">編集</a>
+  <a href="/report/comic">競技場一覧に戻る</a>
+  <a href="/report/comic/delete/<%= number %>">削除</a>
+</body>
+</html>
